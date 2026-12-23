@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <link rel="icon" href="data:," />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Concept 2 · Paint Configurator · Relentless Auto Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Syncopate:wght@700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../assets/css/shared.css" />
+  <style>
+    :root { --bg:#050507; --em:#00E5A0; --ink:#f3fff9; }
+    body { background:var(--bg); color:var(--ink); font-family:"Space Grotesk", sans-serif; }
+    nav { position:sticky; top:0; z-index:20; display:flex; justify-content:space-between; align-items:center; gap:12px; padding:14px 18px; background:rgba(5,5,7,.9); border-bottom:1px solid rgba(0,229,160,.2); }
+    nav a { text-decoration:none; letter-spacing:.12em; text-transform:uppercase; font-size:12px; }
+    h1,h2 { font-family: Syncopate, sans-serif; letter-spacing:.12em; text-transform:uppercase; }
+    .stage { min-height: calc(100vh - 64px); padding: 28px 18px 48px; }
+    .step { display:none; }
+    .step.active { display:block; }
+    .vehicles { display:grid; grid-template-columns: repeat(5, 1fr); gap:10px; margin-top:24px; }
+    .vehicles button, .swatch, .grade button, .trim button {
+      background:#0c0d12; color:#fff; border:1px solid rgba(0,229,160,.25); min-height:48px; cursor:pointer;
+    }
+    .vehicles button.active, .grade button.active, .trim button.active { border-color:var(--em); box-shadow: 0 0 0 1px var(--em) inset; color:var(--em); }
+    .studio { display:grid; grid-template-columns: 280px 1fr; min-height: 70vh; margin-top:18px; }
+    .panel { padding:18px; border:1px solid rgba(0,229,160,.2); background:#08090d; }
+    .swatches { display:grid; grid-template-columns: 1fr 1fr; gap:8px; }
+    .swatch { display:flex; align-items:center; gap:8px; padding:8px; text-align:left; }
+    .dot { width:18px; height:18px; border-radius:50%; border:1px solid #fff; }
+    .car-wrap { position:relative; overflow:hidden; background:#000; }
+    .car-wrap img { width:100%; height:100%; min-height:420px; object-fit:cover; transition: filter .35s ease; }
+    .car-wrap::after { content:""; position:absolute; inset:0; pointer-events:none; mix-blend-mode:color; opacity:.42; background: var(--paint, transparent); transition: background .35s ease; }
+    .summary { display:grid; grid-template-columns: 1fr 1fr; gap:18px; margin-top:18px; }
+    .sheen { position:relative; overflow:hidden; }
+    .sheen img { width:100%; height:420px; object-fit:cover; }
+    .sheen-line { position:absolute; top:0; bottom:0; width:2px; background:var(--em); left:50%; box-shadow: 0 0 18px var(--em); }
+    .btn { display:inline-flex; align-items:center; justify-content:center; min-height:48px; padding:0 16px; text-decoration:none; border:1px solid var(--em); color:var(--em); background:transparent; cursor:pointer; }
+    .btn-fill { background:var(--em); color:#04140e; }
+    .row { display:flex; gap:8px; flex-wrap:wrap; margin-top:16px; }
+    @media (max-width: 900px) {
+      .vehicles { grid-template-columns: 1fr 1fr; }
+      .studio, .summary { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <nav>
+    <a href="../index.html">← All Concepts</a>
+    <a href="tel:+16467096196">Call (646) 709-6196</a>
+  </nav>
+
+  <main class="stage">
+    <section class="step active" id="step1">
+      <p class="sample-note">Sample studio photography — your builds go here</p>
+      <h1>Select your vehicle</h1>
+      <p>Choose a class. Relentless Auto Studio will confirm the actual vehicle on intake.</p>
+      <div class="vehicles" id="vehicles">
+        <button type="button" data-v="Sports Coupe">Sports Coupe</button>
+        <button type="button" data-v="Luxury Sedan">Luxury Sedan</button>
+        <button type="button" data-v="Performance SUV">Performance SUV</button>
+        <button type="button" data-v="Exotic / Track">Exotic / Track</button>
+        <button type="button" data-v="Custom Build">Custom Build</button>
+      </div>
+      <img src="../assets/img/studio-shade.jpg" alt="Studio vehicle waiting for paint selection, sample studio photography" width="1600" height="2000" style="width:100%;height:420px;object-fit:cover;margin-top:22px;" />
+    </section>
+
+    <section class="step" id="step2">
+      <h1>Paint &amp; finish studio</h1>
+      <div class="studio">
+        <aside class="panel">
+          <h2 style="font-size:16px;">Paint</h2>
+          <div class="swatches" id="swatches"></div>
+          <h2 style="font-size:16px;margin-top:18px;">Finish grade</h2>
+          <div class="grade row" id="grades">
+            <button type="button" class="active" data-g="Factory Gloss">Factory Gloss</button>
+            <button type="button" data-g="Satin Matte">Satin Matte</button>
+            <button type="button" data-g="Metallic Flake">Metallic Flake</button>
+          </div>
+          <h2 style="font-size:16px;margin-top:18px;">Exterior trim</h2>
+          <div class="trim row" id="trims">
+            <button type="button" class="active" data-t="Factory Trim">Factory Trim</button>
+            <button type="button" data-t="Blackout Trim">Blackout Trim</button>
+            <button type="button" data-t="Body-Color Trim">Body-Color Trim</button>
+          </div>
+          <div class="row">
+            <button class="btn" type="button" id="back1">Back</button>
+            <button class="btn btn-fill" type="button" id="toSummary">Build Summary</button>
+          </div>
+        </aside>
+        <div class="car-wrap" id="carWrap">
+          <img id="carImg" src="../assets/img/studio-shade.jpg" alt="Studio sports car for paint preview, sample studio photography" width="2000" height="1333" />
+        </div>
+      </div>
+    </section>
+
+    <section class="step" id="step3">
+      <h1>Build summary</h1>
+      <div class="summary">
+        <div class="sheen" id="sheenBox">
+          <img id="sumImg" src="../assets/img/studio-shade.jpg" alt="Selected vehicle finish preview, sample studio photography" width="2000" height="1333" />
+          <div class="sheen-line" id="sheenLine"></div>
+        </div>
+        <div>
+          <h2 id="sumModel">Sports Coupe</h2>
+          <p id="sumFinish">Obsidian Black · Factory Gloss · Factory Trim</p>
+          <p>Selected Relentless services for this conversation:</p>
+          <div class="row" id="svcPick">
+            <button class="btn" type="button" data-s="Collision">Collision</button>
+            <button class="btn" type="button" data-s="Dent">Dent</button>
+            <button class="btn" type="button" data-s="Paint">Paint</button>
+            <button class="btn" type="button" data-s="Full Refinish">Full Refinish</button>
+            <button class="btn" type="button" data-s="Custom Exterior">Custom Exterior</button>
+          </div>
+          <p id="scopeText"></p>
+          <div class="row">
+            <a class="btn btn-fill" href="tel:+16467096196">Call (646) 709-6196</a>
+            <a class="btn" href="https://www.instagram.com/relentlessautostudio/">DM @relentlessautostudio</a>
+            <button class="btn" type="button" data-copy="#scopeText">Copy Scope Summary</button>
+            <button class="btn" type="button" id="restart">Start Over</button>
+          </div>
+          <p class="sample-note">No pricing is quoted here. Call or DM the studio for a real estimate.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="../assets/js/shared.js"></script>
+  <script>
+    const PAINTS = [
+      { name:"Obsidian Black", color:"#111318", filter:"brightness(.72) contrast(1.15) saturate(.7)" },
+      { name:"Gunmetal Grey", color:"#5c646e", filter:"grayscale(.35) brightness(.9) contrast(1.1)" },
+      { name:"Miami Teal", color:"#00E5A0", filter:"hue-rotate(95deg) saturate(1.4) brightness(1.05)" },
+      { name:"Guards Red", color:"#c4161c", filter:"hue-rotate(-25deg) saturate(1.6) brightness(.95)" },
+      { name:"Alpine White", color:"#e8eef2", filter:"brightness(1.25) saturate(.55) contrast(1.05)" },
+      { name:"Champagne Metallic", color:"#c6b48a", filter:"sepia(.45) saturate(1.2) brightness(1.05)" }
+    ];
+    const state = { vehicle:"", paint: PAINTS[0], grade:"Factory Gloss", trim:"Factory Trim", services:[] };
+    const sw = document.getElementById("swatches");
+    sw.innerHTML = PAINTS.map((p,i) => `<button class="swatch${i===0?" active":""}" type="button" data-i="${i}"><span class="dot" style="background:${p.color}"></span>${p.name}</button>`).join("");
+
+    function applyPaint() {
+      const img = document.getElementById("carImg");
+      const wrap = document.getElementById("carWrap");
+      let filter = state.paint.filter;
+      if (state.grade === "Satin Matte") filter += " contrast(.9) brightness(.95)";
+      if (state.grade === "Metallic Flake") filter += " contrast(1.2) saturate(1.25)";
+      img.style.filter = filter;
+      wrap.style.setProperty("--paint", state.paint.color);
+      document.getElementById("sumImg").style.filter = filter;
+    }
+    function show(id) {
+      document.querySelectorAll(".step").forEach((s) => s.classList.remove("active"));
+      document.getElementById(id).classList.add("active");
+      window.scrollTo(0,0);
+    }
+    function writeScope() {
+      document.getElementById("sumModel").textContent = state.vehicle || "Vehicle";
+      document.getElementById("sumFinish").textContent = state.paint.name + " · " + state.grade + " · " + state.trim;
+      document.getElementById("scopeText").textContent =
+        "Relentless Auto Studio build summary\nVehicle class: " + state.vehicle +
+        "\nPaint: " + state.paint.name + "\nFinish: " + state.grade + "\nTrim: " + state.trim +
+        "\nServices: " + (state.services.join(", ") || "To be confirmed") +
+        "\nStudio: 211 Market St, Elmwood Park, NJ 07407\nPhone: (646) 709-6196\nInstagram: @relentlessautostudio";
+    }
+    document.getElementById("vehicles").addEventListener("click", (e) => {
+      const btn = e.target.closest("button");
+      if (!btn) return;
+      state.vehicle = btn.dataset.v;
+      document.querySelectorAll("#vehicles button").forEach((b) => b.classList.toggle("active", b===btn));
+      setTimeout(() => show("step2"), 180);
+    });
+    sw.addEventListener("click", (e) => {
+      const btn = e.target.closest("button");
+      if (!btn) return;
+      state.paint = PAINTS[Number(btn.dataset.i)];
+      sw.querySelectorAll("button").forEach((b) => b.classList.toggle("active", b===btn));
+      applyPaint();
+    });
+    document.getElementById("grades").addEventListener("click", (e) => {
+      const btn = e.target.closest("button");
+      if (!btn) return;
+      state.grade = btn.dataset.g;
+      document.querySelectorAll("#grades button").forEach((b) => b.classList.toggle("active", b===btn));
+      applyPaint();
+    });
+    document.getElementById("trims").addEventListener("click", (e) => {
+      const btn = e.target.closest("button");
+      if (!btn) return;
+      state.trim = btn.dataset.t;
+      document.querySelectorAll("#trims button").forEach((b) => b.classList.toggle("active", b===btn));
+    });
+    document.getElementById("toSummary").onclick = () => { writeScope(); show("step3"); };
+    document.getElementById("back1").onclick = () => show("step1");
+    document.getElementById("restart").onclick = () => show("step1");
+    document.getElementById("svcPick").addEventListener("click", (e) => {
+      const btn = e.target.closest("button");
+      if (!btn) return;
+      const s = btn.dataset.s;
+      if (state.services.includes(s)) state.services = state.services.filter((x) => x !== s);
+      else state.services.push(s);
+      btn.classList.toggle("btn-fill");
+      writeScope();
+    });
+    const sheen = document.getElementById("sheenBox");
+    sheen.addEventListener("pointermove", (e) => {
+      const r = sheen.getBoundingClientRect();
+      const x = Math.min(Math.max(e.clientX - r.left, 0), r.width);
+      document.getElementById("sheenLine").style.left = x + "px";
+    });
+    applyPaint();
+  </script>
+</body>
+</html>

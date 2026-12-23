@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <link rel="icon" href="data:," />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Relentless Auto Studio — Six Concept Showcase</title>
+  <meta name="description" content="Six agency-grade website concepts for Relentless Auto Studio, 211 Market St, Elmwood Park, NJ." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Inter:wght@400;500;600;700&family=Syne:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./assets/css/shared.css" />
+  <style>
+    :root {
+      --bg: #07080b;
+      --gold: #d4af37;
+      --ink: #f4f1ea;
+      --muted: #b7b1a6;
+      --line: rgba(212,175,55,.28);
+    }
+    body {
+      background: radial-gradient(1200px 600px at 80% -10%, rgba(212,175,55,.12), transparent 50%), var(--bg);
+      color: var(--ink);
+      font-family: Inter, system-ui, sans-serif;
+    }
+    .wrap { width: min(1180px, calc(100% - 32px)); margin: 0 auto; }
+    header.top {
+      position: sticky; top: 0; z-index: 20;
+      backdrop-filter: blur(16px);
+      background: rgba(7,8,11,.86);
+      border-bottom: 1px solid var(--line);
+    }
+    .top-inner {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 12px; min-height: 68px;
+    }
+    .brand { font-family: Syne, sans-serif; letter-spacing: .14em; font-size: 13px; text-transform: uppercase; }
+    .brand span { color: var(--gold); }
+    .top-actions { display: flex; gap: 8px; flex-wrap: wrap; justify-content: flex-end; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center;
+      min-height: 44px; padding: 0 16px; border-radius: 999px;
+      text-decoration: none; border: 1px solid var(--line); font-weight: 600; font-size: 13px;
+    }
+    .btn-gold { background: var(--gold); color: #14110a; border-color: var(--gold); }
+    .hero { padding: 48px 0 28px; }
+    .kicker { color: var(--gold); letter-spacing: .22em; text-transform: uppercase; font-size: 12px; }
+    h1 {
+      font-family: "Cormorant Garamond", serif;
+      font-size: clamp(42px, 8vw, 84px);
+      line-height: .92; margin: 10px 0 16px; font-weight: 600;
+    }
+    .lead { color: var(--muted); max-width: 640px; font-size: 17px; line-height: 1.6; }
+    .facts {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin: 28px 0 8px;
+    }
+    .fact {
+      border: 1px solid var(--line); padding: 14px; border-radius: 14px; background: rgba(255,255,255,.02);
+    }
+    .fact b { display: block; font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: var(--gold); margin-bottom: 6px; }
+    .toolbar {
+      display: flex; justify-content: space-between; align-items: center; gap: 12px; margin: 28px 0 16px; flex-wrap: wrap;
+    }
+    .toggle { display: flex; border: 1px solid var(--line); border-radius: 999px; overflow: hidden; }
+    .toggle button {
+      background: transparent; color: var(--ink); border: 0; min-height: 44px; padding: 0 16px; cursor: pointer;
+    }
+    .toggle button.active { background: var(--gold); color: #14110a; font-weight: 700; }
+    .featured {
+      display: grid; grid-template-columns: 1.1fr .9fr; gap: 22px;
+      border: 1px solid var(--gold); border-radius: 24px; overflow: hidden;
+      background: linear-gradient(180deg, rgba(212,175,55,.08), rgba(255,255,255,.02));
+      margin-bottom: 28px;
+    }
+    .featured-copy { padding: 28px; }
+    .featured h2 { font-family: Syne, sans-serif; font-size: clamp(28px, 4vw, 44px); margin: 8px 0 12px; }
+    .preview {
+      background: #000; min-height: 320px; position: relative;
+    }
+    .preview iframe { width: 100%; height: 420px; border: 0; background: #000; }
+    body.phone .preview { display: flex; justify-content: center; padding: 18px 0; }
+    body.phone .preview iframe {
+      width: 390px; max-width: 100%; height: 640px; border: 10px solid #1b1b1f; border-radius: 28px;
+    }
+    .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; padding-bottom: 48px; }
+    .card {
+      border: 1px solid var(--line); border-radius: 20px; overflow: hidden; background: #0c0d12;
+    }
+    .card img { width: 100%; height: 220px; object-fit: cover; }
+    .card-body { padding: 18px; }
+    .card h3 { margin: 0 0 8px; font-family: Syne, sans-serif; }
+    .card p { margin: 0 0 14px; color: var(--muted); line-height: 1.5; }
+    .card .row { display: flex; gap: 8px; flex-wrap: wrap; }
+    footer { border-top: 1px solid var(--line); padding: 28px 0 48px; color: var(--muted); }
+    @media (max-width: 860px) {
+      .facts, .featured, .grid { grid-template-columns: 1fr; }
+      .preview iframe { height: 280px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="top">
+    <div class="wrap top-inner">
+      <div class="brand">Relentless <span>Auto Studio</span></div>
+      <div class="top-actions">
+        <span class="hours-pill" data-hours="long">Checking hours…</span>
+        <a class="btn btn-gold" href="tel:+16467096196">Call (646) 709-6196</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <div class="kicker">Ace Apps · Elmwood Park, NJ</div>
+      <h1>Six studio concepts.<br />One relentless finish.</h1>
+      <p class="lead">A comparison hub for Relentless Auto Studio at 211 Market St, Elmwood Park, NJ 07407. Collision repair, dent removal, paint and scratch repair, full refinishing, and exterior customization — presented six ways.</p>
+      <div class="facts">
+        <div class="fact"><b>Studio</b>211 Market St<br />Elmwood Park, NJ 07407<br />Between Chestnut &amp; Walnut</div>
+        <div class="fact"><b>Hours</b>Mon–Fri 8:00 AM–6:00 PM ET<br />Sat 9:00 AM–3:00 PM ET<br />Sun Closed</div>
+        <div class="fact"><b>Direct</b><a href="tel:+16467096196">(646) 709-6196</a><br /><a href="https://www.instagram.com/relentlessautostudio/">@relentlessautostudio</a></div>
+        <div class="fact"><b>Services</b>Collision · Dent · Paint · Refinish · Exterior Custom</div>
+      </div>
+    </section>
+
+    <div class="toolbar">
+      <strong>Preview mode</strong>
+      <div class="toggle" role="group" aria-label="Preview size">
+        <button type="button" class="active" data-mode="desktop">Desktop</button>
+        <button type="button" data-mode="phone">Phone</button>
+      </div>
+    </div>
+
+    <article class="featured">
+      <div class="featured-copy">
+        <div class="kicker">Concept 06 · Fan’s master flagship</div>
+        <h2>All-in-One Master Flagship</h2>
+        <p class="lead">Fuses the dark editorial hero, paint configurator, panel explorer, paint lab, photo-estimate intake, and sticky mobile conversion dock into one shop-ready site.</p>
+        <div class="row" style="display:flex;gap:8px;flex-wrap:wrap;margin-top:18px;">
+          <a class="btn btn-gold" href="./concept-6/">Launch Concept 6</a>
+          <a class="btn" href="./concept-6/" target="_blank" rel="noopener">Open full screen</a>
+        </div>
+      </div>
+      <div class="preview">
+        <iframe title="Concept 6 preview" src="./concept-6/" loading="lazy"></iframe>
+      </div>
+    </article>
+
+    <section class="grid">
+      <article class="card">
+        <img src="./assets/img/hero-porsche.jpg" alt="Dark studio coupe, sample studio photography" width="2000" height="1125" />
+        <div class="card-body">
+          <h3>01 · Dark Editorial Showroom</h3>
+          <p>Obsidian full-bleed hero, condensed headlines, white architectural split, and a live spec sheet.</p>
+          <div class="row"><a class="btn btn-gold" href="./concept-1/">Launch Concept 1</a></div>
+        </div>
+      </article>
+      <article class="card">
+        <img src="./assets/img/studio-shade.jpg" alt="Rear studio sports car, sample studio photography" width="2000" height="1333" />
+        <div class="card-body">
+          <h3>02 · Paint &amp; Finish Configurator</h3>
+          <p>Select a vehicle, switch paint and finish grade, then review a build summary with call and DM actions.</p>
+          <div class="row"><a class="btn btn-gold" href="./concept-2/">Launch Concept 2</a></div>
+        </div>
+      </article>
+      <article class="card">
+        <img src="./assets/img/bmw-m4.jpg" alt="Dark bay performance car, sample studio photography" width="2000" height="1267" />
+        <div class="card-body">
+          <h3>03 · Panel Explorer &amp; Shade Finder</h3>
+          <p>Cyan panel hotspots, metallic angle shift, and a showroom-depth slider.</p>
+          <div class="row"><a class="btn btn-gold" href="./concept-3/">Launch Concept 3</a></div>
+        </div>
+      </article>
+      <article class="card">
+        <img src="./assets/img/hood-gloss.jpg" alt="Gloss hood close-up, sample studio photography" width="1333" height="2000" />
+        <div class="card-body">
+          <h3>04 · Warm-White Paint Lab</h3>
+          <p>Canvas hood polisher, clear-coat micron cross-section, and a before/after correction slider.</p>
+          <div class="row"><a class="btn btn-gold" href="./concept-4/">Launch Concept 4</a></div>
+        </div>
+      </article>
+      <article class="card">
+        <img src="./assets/img/studio-angle.jpg" alt="Champagne studio lighting on a coupe, sample studio photography" width="1600" height="2000" />
+        <div class="card-body">
+          <h3>05 · Ace Apps Flagship</h3>
+          <p>Carbon and champagne-gold studio direction with a collision-to-showroom journey and scope builder.</p>
+          <div class="row"><a class="btn btn-gold" href="./concept-5/">Launch Concept 5</a></div>
+        </div>
+      </article>
+      <article class="card">
+        <img src="./assets/img/booth.jpg" alt="Paint booth lighting, sample studio photography" width="2000" height="1333" />
+        <div class="card-body">
+          <h3>Verified shop facts only</h3>
+          <p>No fabricated reviews, ratings, or extra services. Sample photography is labeled throughout. Call or DM the studio for a real scope.</p>
+          <div class="row">
+            <a class="btn" href="https://www.instagram.com/relentlessautostudio/">DM @relentlessautostudio</a>
+          </div>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      Relentless Auto Studio · 211 Market St, Elmwood Park, NJ 07407 · (646) 709-6196<br />
+      Sample studio photography — your builds go here.
+    </div>
+  </footer>
+
+  <script src="./assets/js/shared.js"></script>
+  <script>
+    document.querySelectorAll(".toggle button").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".toggle button").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        document.body.classList.toggle("phone", btn.dataset.mode === "phone");
+      });
+    });
+  </script>
+</body>
+</html>
