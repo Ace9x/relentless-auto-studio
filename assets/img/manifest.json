@@ -1,0 +1,80 @@
+{
+  "project": "Relentless Auto Studio flagship",
+  "set": "Bespoke studio photography library",
+  "generated": "AI-generated (GenerateImage), inspected and retouched-free; unbranded (no logos, badges, text or watermarks)",
+  "format": "JPEG quality 86, progressive, 4:4:4 chroma, EXIF stripped",
+  "images": [
+    {
+      "file": "hero-studio-gt3.jpg",
+      "width": 1280,
+      "height": 720,
+      "aspect": "16:9",
+      "bytes": 111949,
+      "source_raw": "raw/hero-studio-gt3-v3.jpg",
+      "usage": "Desktop hero background (16:9). Dark negative space upper-left / left for white editorial headline; car sits right of center."
+    },
+    {
+      "file": "hero-studio-mobile.jpg",
+      "width": 720,
+      "height": 1280,
+      "aspect": "9:16",
+      "bytes": 110623,
+      "source_raw": "raw/hero-studio-mobile-v3.jpg",
+      "usage": "Mobile hero background (9:16). Car in upper-middle; clean dark floor in bottom ~40% for headline, subline and one CTA."
+    },
+    {
+      "file": "config-gt3.jpg",
+      "width": 1280,
+      "height": 720,
+      "aspect": "16:9",
+      "bytes": 91362,
+      "source_raw": "raw/config-gt3-v2.jpg",
+      "usage": "Vehicle & Paint Configurator: Porsche 911 GT3, straight side profile, silver metallic base for CSS hue/tint shifts."
+    },
+    {
+      "file": "config-gwagon.jpg",
+      "width": 1280,
+      "height": 720,
+      "aspect": "16:9",
+      "bytes": 81337,
+      "source_raw": "raw/config-gwagon-v2.jpg",
+      "usage": "Vehicle & Paint Configurator: Mercedes-AMG G63, straight side profile, satin dark silver base."
+    },
+    {
+      "file": "config-m3.jpg",
+      "width": 1280,
+      "height": 720,
+      "aspect": "16:9",
+      "bytes": 84260,
+      "source_raw": "raw/config-m3-v4.jpg",
+      "usage": "Vehicle & Paint Configurator: BMW M3 Competition sedan, straight side profile, silver metallic base. Same studio, light bar and floor as the other two config shots."
+    },
+    {
+      "file": "hood-mirror-clean.jpg",
+      "width": 1280,
+      "height": 720,
+      "aspect": "16:9",
+      "bytes": 124295,
+      "source_raw": "raw/hood-mirror-clean-v2.jpg",
+      "usage": "Paint-correction / polish module: liquid-mirror crimson hood with parallel LED inspection reflections."
+    },
+    {
+      "file": "before-scuff-panel.jpg",
+      "width": 1280,
+      "height": 720,
+      "aspect": "16:9",
+      "bytes": 143245,
+      "source_raw": "raw/before-scuff-panel-v2.jpg",
+      "usage": "Before/after slider BEFORE layer: dark metallic front corner with clear-coat scuffs, paint transfer and dent crease."
+    },
+    {
+      "file": "after-refinished-panel.jpg",
+      "width": 1280,
+      "height": 720,
+      "aspect": "16:9",
+      "bytes": 128454,
+      "source_raw": "raw/after-refinished-panel-v2.jpg",
+      "usage": "Before/after slider AFTER layer: same framing, pixel-aligned with the before layer, flawless mirror refinish."
+    }
+  ]
+}

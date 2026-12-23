@@ -1,0 +1,208 @@
+/*! Relentless Auto Studio — Before/After Lab styles */
+.ras-ba {
+  --ba-accent: var(--ras-accent, #D4AF37);
+  --ba-text: #f3f1ee;
+  --ba-muted: #b7b3ad;
+  --ba-line: rgba(255, 255, 255, 0.10);
+  --ba-display: var(--ras-display, "Cormorant Garamond", "Times New Roman", serif);
+  --ba-body: var(--ras-body, "Inter", system-ui, sans-serif);
+  display: block;
+  color: var(--ba-text);
+  font-family: var(--ba-body);
+  -webkit-tap-highlight-color: transparent;
+}
+.ras-ba *, .ras-ba *::before, .ras-ba *::after { box-sizing: border-box; }
+.ras-ba__shell { display: grid; gap: 14px; }
+.ras-ba__head { display: grid; gap: 6px; margin-bottom: 4px; }
+.ras-ba__title { margin: 0; font-family: var(--ba-display); font-weight: 600; font-size: clamp(30px, 4.2vw, 52px); line-height: 0.98; text-transform: uppercase; }
+.ras-ba__sub { margin: 0; max-width: 56ch; color: var(--ba-muted); font-size: 15px; line-height: 1.5; }
+
+.ras-ba__stage {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border-radius: 14px;
+  background: #0a0b0d;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.08), 0 30px 60px -30px rgba(0, 0, 0, 0.9);
+  touch-action: pan-y;
+  cursor: ew-resize;
+  user-select: none; -webkit-user-select: none;
+  isolation: isolate;
+}
+.ras-ba__stage.is-dragging { cursor: grabbing; }
+.ras-ba__img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; pointer-events: none; }
+.ras-ba__before-clip { position: absolute; inset: 0; clip-path: inset(0 50% 0 0); will-change: clip-path; }
+.ras-ba__stage::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none; z-index: 1;
+  background: linear-gradient(180deg, rgba(0,0,0,0.35) 0%, transparent 22%, transparent 80%, rgba(0,0,0,0.35) 100%);
+}
+
+.ras-ba__tag {
+  position: absolute; top: 14px; z-index: 3;
+  padding: 7px 11px 6px;
+  border-radius: 6px;
+  font-family: var(--ba-display);
+  font-size: 15px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; line-height: 1;
+  color: #fff;
+  background: rgba(8, 9, 11, 0.78);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+  pointer-events: none;
+  transition: opacity 120ms linear;
+  white-space: nowrap;
+}
+.ras-ba__tag--before { left: 14px; }
+.ras-ba__tag--after { right: 14px; }
+.ras-ba__tag--after::before { content: ""; display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: #D4AF37; margin-right: 7px; vertical-align: 1px; box-shadow: 0 0 8px rgba(212,175,55,.8); }
+.ras-ba__tag--before::before { content: ""; display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: var(--ba-accent); margin-right: 7px; vertical-align: 1px; }
+
+/* LED light-bar divider */
+.ras-ba__divider { position: absolute; top: 0; bottom: 0; left: 0; width: 0; z-index: 4; will-change: transform; }
+.ras-ba__led {
+  position: absolute; top: 0; bottom: 0; left: -1.5px; width: 3px;
+  background: linear-gradient(180deg, rgba(255,255,255,0.85), #ffffff 12%, #ffffff 88%, rgba(255,255,255,0.85));
+  box-shadow:
+    0 0 6px 1px rgba(255, 255, 255, 0.95),
+    0 0 18px 4px rgba(210, 228, 255, 0.45),
+    0 0 42px 10px rgba(180, 205, 255, 0.18);
+}
+.ras-ba__led::before, .ras-ba__led::after {
+  content: ""; position: absolute; left: 50%; width: 9px; height: 9px; margin-left: -4.5px; border-radius: 2px;
+  background: #f4f7fb; box-shadow: 0 0 10px rgba(255,255,255,0.9);
+}
+.ras-ba__led::before { top: -2px; }
+.ras-ba__led::after { bottom: -2px; }
+.ras-ba__handle {
+  position: absolute; left: 0; top: 50%;
+  width: 52px; height: 52px; margin: -26px 0 0 -26px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.75);
+  background: radial-gradient(circle at 35% 30%, rgba(60, 64, 72, 0.96), rgba(12, 13, 16, 0.96) 70%);
+  color: #fff;
+  display: grid; place-items: center;
+  cursor: ew-resize;
+  box-shadow: 0 0 0 4px rgba(255, 255, 255, 0.10), 0 10px 24px rgba(0, 0, 0, 0.6), 0 0 22px rgba(200, 220, 255, 0.35), inset 0 1px 0 rgba(255,255,255,0.25);
+  touch-action: none;
+  transition: transform 160ms ease, box-shadow 160ms ease;
+  padding: 0;
+}
+.ras-ba__handle:hover { transform: scale(1.05); }
+.ras-ba__stage.is-dragging .ras-ba__handle { transform: scale(1.08); box-shadow: 0 0 0 6px rgba(255, 255, 255, 0.14), 0 12px 28px rgba(0, 0, 0, 0.65), 0 0 30px rgba(200, 220, 255, 0.5); }
+.ras-ba__handle:focus-visible { outline: 3px solid #fff; outline-offset: 4px; }
+.ras-ba__note { margin: 0; font-size: 12.5px; color: #9d9993; letter-spacing: 0.01em; }
+
+/* cross-section */
+.ras-ba__coat {
+  margin-top: 18px;
+  padding: clamp(18px, 3vw, 32px);
+  border-radius: 16px;
+  background:
+    radial-gradient(90% 120% at 0% 0%, rgba(212, 175, 55, 0.10), transparent 55%),
+    linear-gradient(180deg, #121316, #0b0c0e);
+  box-shadow: 0 0 0 1px var(--ba-line), inset 0 1px 0 rgba(255,255,255,0.05);
+}
+.ras-ba__coat-head { display: grid; gap: 4px; margin-bottom: 18px; }
+.ras-ba__coat-title { margin: 0; font-family: var(--ba-display); font-weight: 600; font-size: clamp(26px, 3vw, 38px); line-height: 1; text-transform: uppercase; }
+.ras-ba__coat-sub { margin: 0; color: var(--ba-muted); font-size: 15px; }
+.ras-ba__coat-grid { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: clamp(18px, 3vw, 40px); align-items: stretch; }
+
+.ras-ba__slab {
+  position: relative;
+  display: grid;
+  grid-template-rows: 1.15fr 0.8fr 0.95fr 1.35fr;
+  border-radius: 12px;
+  overflow: hidden;
+  transform: perspective(1200px) rotateX(7deg);
+  transform-origin: 50% 100%;
+  box-shadow: 0 26px 40px -22px rgba(0, 0, 0, 0.95), 0 0 0 1px rgba(255,255,255,0.08);
+  min-height: 300px;
+}
+.ras-ba__slab-gloss {
+  position: absolute; inset: 0 0 auto 0; height: 34%;
+  background: linear-gradient(105deg, transparent 20%, rgba(255,255,255,0.22) 38%, rgba(255,255,255,0.04) 48%, transparent 62%);
+  pointer-events: none; z-index: 2; mix-blend-mode: screen;
+}
+.ras-ba__layer {
+  position: relative;
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  width: 100%; min-height: 52px;
+  padding: 0 22px 0 26px;
+  border: 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.10);
+  text-align: left;
+  color: #f3f1ee;
+  font: inherit;
+  cursor: pointer;
+  transition: filter 200ms ease, box-shadow 200ms ease;
+}
+.ras-ba__layer:first-of-type { border-top: 0; }
+.ras-ba__layer--clear {
+  color: #0d1014;
+  background:
+    linear-gradient(180deg, rgba(255,255,255,0.92), rgba(214,226,238,0.62) 55%, rgba(180,196,214,0.55));
+  backdrop-filter: blur(2px);
+}
+.ras-ba__layer--base {
+  background:
+    linear-gradient(180deg, #3a3f48, #5c6570 45%, #2c3138);
+}
+.ras-ba__layer--primer {
+  background:
+    repeating-linear-gradient(90deg, rgba(255,255,255,0.025) 0 2px, transparent 2px 5px),
+    linear-gradient(180deg, #6d7178, #565a61);
+}
+.ras-ba__layer--metal {
+  background:
+    repeating-linear-gradient(0deg, rgba(255,255,255,0.05) 0 1px, transparent 1px 3px),
+    linear-gradient(180deg, #b9c0c8 0%, #8c949d 30%, #c9d0d7 52%, #7d858e 78%, #a3abb4 100%);
+  color: #0e1114;
+}
+.ras-ba__layer-name { font-family: var(--ba-display); font-weight: 600; font-size: clamp(18px, 1.8vw, 24px); letter-spacing: 0.03em; text-transform: uppercase; }
+.ras-ba__layer-depth { font-size: 13px; font-weight: 600; letter-spacing: 0.04em; font-variant-numeric: tabular-nums; opacity: 0.85; white-space: nowrap; }
+.ras-ba__layer::before {
+  content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 4px;
+  background: var(--ba-accent); transform: scaleY(0); transform-origin: 50% 50%;
+  transition: transform 220ms cubic-bezier(.2,.8,.2,1);
+}
+.ras-ba__layer:hover { filter: brightness(1.08); }
+.ras-ba__layer.is-active::before, .ras-ba__layer[aria-pressed="true"]::before { transform: scaleY(1); }
+.ras-ba__layer.is-active, .ras-ba__layer[aria-pressed="true"] { box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.55), inset 0 0 30px rgba(255,255,255,0.10); z-index: 1; }
+.ras-ba__layer:focus-visible { outline: 3px solid #fff; outline-offset: -5px; z-index: 3; }
+.ras-ba__ruler { display: none; }
+
+.ras-ba__info {
+  display: grid; align-content: center; gap: 8px;
+  padding: clamp(16px, 2.4vw, 28px);
+  border-radius: 12px;
+  background: linear-gradient(180deg, rgba(255,255,255,0.045), rgba(255,255,255,0.015));
+  box-shadow: inset 0 0 0 1px rgba(255,255,255,0.08);
+  min-height: 220px;
+}
+.ras-ba__info-depth { margin: 0; display: flex; align-items: baseline; gap: 6px; font-family: var(--ba-display); font-variant-numeric: tabular-nums; line-height: 0.9; }
+.ras-ba__info-depth span { font-size: clamp(48px, 5.5vw, 76px); font-weight: 600; letter-spacing: -0.01em; }
+.ras-ba__info-depth small { font-size: 22px; color: var(--ba-muted); font-weight: 500; }
+.ras-ba__info-depth .ras-ba__info-sub { font-size: clamp(36px, 4vw, 56px); }
+.ras-ba__info-name { margin: 4px 0 0; font-family: var(--ba-display); font-size: 24px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: #fff; }
+.ras-ba__info-name::before { content: ""; display: inline-block; width: 18px; height: 3px; background: var(--ba-accent); margin-right: 10px; vertical-align: middle; }
+.ras-ba__info-detail { margin: 0; color: #cfccc7; font-size: 15.5px; line-height: 1.55; max-width: 46ch; }
+.ras-ba__info-foot { margin: 8px 0 0; font-size: 12px; color: #918d87; }
+.ras-ba__info.is-swap .ras-ba__info-detail, .ras-ba__info.is-swap .ras-ba__info-depth, .ras-ba__info.is-swap .ras-ba__info-name { animation: ras-ba-swap 360ms cubic-bezier(.2,.8,.2,1); }
+@keyframes ras-ba-swap { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+
+@media (max-width: 760px) {
+  .ras-ba__coat-grid { grid-template-columns: 1fr; }
+  .ras-ba__slab { transform: none; min-height: 280px; }
+  .ras-ba__info { min-height: 0; }
+}
+@media (max-width: 640px) {
+  .ras-ba__stage { aspect-ratio: 4 / 3; border-radius: 12px; }
+  .ras-ba__tag { top: 10px; font-size: 13px; padding: 6px 9px 5px; }
+  .ras-ba__tag--before { left: 10px; }
+  .ras-ba__tag--after { right: 10px; }
+  .ras-ba__handle { width: 48px; height: 48px; margin: -24px 0 0 -24px; }
+  .ras-ba__layer { padding: 0 16px 0 18px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ras-ba *, .ras-ba *::before, .ras-ba *::after { animation-duration: 0.001ms !important; transition-duration: 0.001ms !important; }
+}
