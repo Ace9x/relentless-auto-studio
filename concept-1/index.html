@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <link rel="icon" href="data:," />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Concept 1 · Dark Editorial Showroom · Relentless Auto Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../assets/css/shared.css" />
+  <style>
+    :root { --bg:#06070A; --ice:#cfe8ff; --ink:#f5f7fb; }
+    body { background: var(--bg); color: var(--ink); font-family: Inter, sans-serif; }
+    .rail { position: fixed; left: 0; top: 0; width: 3px; height: 100%; background: rgba(255,255,255,.08); z-index: 40; }
+    .rail i { display:block; width:100%; height:0; background: linear-gradient(#fff, #7eb6ff); }
+    nav {
+      position: sticky; top: 0; z-index: 30;
+      display:flex; align-items:center; justify-content:space-between; gap:12px;
+      padding: 12px 20px 12px 24px; background: rgba(6,7,10,.88); backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(255,255,255,.08);
+    }
+    nav a { text-decoration:none; }
+    .back { font-size: 13px; letter-spacing:.08em; text-transform:uppercase; }
+    .nav-cta { display:flex; gap:8px; align-items:center; flex-wrap:wrap; }
+    .btn { display:inline-flex; align-items:center; justify-content:center; min-height:44px; padding:0 16px; border:1px solid rgba(255,255,255,.25); text-decoration:none; font-weight:600; }
+    .btn-fill { background:#fff; color:#06070A; border-color:#fff; }
+    .hero { position:relative; min-height: 92vh; display:grid; align-items:end; }
+    .hero img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; filter: saturate(.9) contrast(1.08); }
+    .hero::after { content:""; position:absolute; inset:0; background: linear-gradient(180deg, rgba(6,7,10,.2), rgba(6,7,10,.82)); }
+    .hero-copy { position:relative; z-index:2; padding: 48px 24px 56px; max-width: 1100px; }
+    h1, h2, .display { font-family: "Barlow Condensed", sans-serif; text-transform: uppercase; letter-spacing: .02em; margin: 0; }
+    h1 { font-size: clamp(56px, 12vw, 128px); line-height: .86; font-weight: 800; }
+    .hero-copy p { max-width: 520px; color: #d5deea; }
+    .pillars { display:grid; grid-template-columns: repeat(5, 1fr); border-top:1px solid rgba(255,255,255,.1); border-bottom:1px solid rgba(255,255,255,.1); }
+    .pillars article { padding: 22px 16px; border-right: 1px solid rgba(255,255,255,.08); min-height: 150px; }
+    .pillars article:last-child { border-right: 0; }
+    .pillars svg { width: 28px; height: 28px; stroke: #9fd0ff; fill: none; stroke-width: 1.6; filter: drop-shadow(0 0 8px rgba(126,182,255,.6)); }
+    .pillars h3 { font-family: "Barlow Condensed", sans-serif; text-transform: uppercase; font-size: 22px; margin: 12px 0 6px; }
+    .pillars p { margin:0; color:#aeb8c6; font-size: 13px; line-height:1.45; }
+    .split { display:grid; grid-template-columns: 1fr 1fr; background:#f4f6f8; color:#0b0d12; }
+    .split img { width:100%; height:100%; min-height: 420px; object-fit:cover; }
+    .split-copy { padding: 56px 40px; display:flex; flex-direction:column; justify-content:center; }
+    .split h2 { font-size: clamp(42px, 6vw, 78px); line-height:.9; }
+    .spec { display:grid; grid-template-columns: 1.05fr .95fr; }
+    .spec img { width:100%; height:100%; min-height: 520px; object-fit:cover; }
+    .spec-copy { padding: 40px 28px; }
+    .spec h2 { font-size: clamp(36px, 5vw, 64px); margin-bottom: 16px; }
+    .chips { display:flex; flex-wrap:wrap; gap:8px; margin-bottom: 18px; }
+    .chips button { min-height:44px; padding:0 12px; background:transparent; color:#fff; border:1px solid rgba(255,255,255,.25); cursor:pointer; }
+    .chips button.active { background:#fff; color:#06070A; }
+    .specs { display:grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .specs div { border:1px solid rgba(255,255,255,.12); padding: 14px; }
+    .specs b { display:block; font-family:"Barlow Condensed", sans-serif; font-size: 22px; text-transform:uppercase; }
+    footer { padding: 28px 24px 48px; color:#9aa6b5; }
+    @media (max-width: 980px) {
+      .pillars { grid-template-columns: 1fr 1fr; }
+      .split, .spec { grid-template-columns: 1fr; }
+      .specs { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 560px) { .pillars { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <div class="rail" aria-hidden="true"><i id="railFill"></i></div>
+  <nav>
+    <a class="back" href="../index.html">← All Concepts</a>
+    <div class="nav-cta">
+      <span class="hours-pill" data-hours="short">Hours</span>
+      <a class="btn" href="tel:+16467096196">Call (646) 709-6196</a>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <img src="../assets/img/hero-porsche.jpg" alt="Dark studio coupe under showroom light, sample studio photography" width="2000" height="1125" />
+    <div class="hero-copy">
+      <p class="sample-note">Sample studio photography — your builds go here</p>
+      <h1>Engineered for<br />every finish.</h1>
+      <p>Relentless Auto Studio · 211 Market St, Elmwood Park, NJ 07407. Collision restoration, dent removal, paint, refinishing, and exterior customization.</p>
+      <div class="nav-cta" style="margin-top:18px;">
+        <a class="btn btn-fill" href="tel:+16467096196">Call (646) 709-6196</a>
+        <a class="btn" href="#scope">Request Scope</a>
+      </div>
+    </div>
+  </header>
+
+  <section class="pillars" aria-label="Studio capabilities">
+    <article>
+      <svg viewBox="0 0 24 24"><path d="M4 16h16M6 16l2-8h8l2 8M8 16v3M16 16v3"/></svg>
+      <h3>Collision Restoration</h3>
+      <p>Structural repair and panel restoration after impact.</p>
+    </article>
+    <article>
+      <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="7"/><path d="M12 8v8M8 12h8"/></svg>
+      <h3>Dent Removal</h3>
+      <p>Panel and paintless dent work for clean body lines.</p>
+    </article>
+    <article>
+      <svg viewBox="0 0 24 24"><path d="M5 19c4-10 10-10 14 0"/><circle cx="12" cy="8" r="2"/></svg>
+      <h3>Paint &amp; Scratch Repair</h3>
+      <p>Paint and scratch repair matched to the existing finish.</p>
+    </article>
+    <article>
+      <svg viewBox="0 0 24 24"><rect x="4" y="6" width="16" height="12"/><path d="M4 10h16"/></svg>
+      <h3>Full Refinishing</h3>
+      <p>Full vehicle painting and refinishing in the booth.</p>
+    </article>
+    <article>
+      <svg viewBox="0 0 24 24"><path d="M4 14l8-8 8 8-8 6z"/></svg>
+      <h3>Exterior Customization</h3>
+      <p>Exterior custom work specified with the studio.</p>
+    </article>
+  </section>
+
+  <section class="split">
+    <img src="../assets/img/exotic.jpg" alt="Dark studio sedan, sample studio photography" width="1405" height="2000" />
+    <div class="split-copy">
+      <h2>Built in Elmwood Park.<br />Driven everywhere.</h2>
+      <p>The bay sits at 211 Market St, between Chestnut and Walnut. Bring the vehicle in, or call the studio to talk through collision, dent, paint, refinish, or exterior custom work.</p>
+      <p class="sample-note">Sample studio photography — your builds go here</p>
+    </div>
+  </section>
+
+  <section class="spec" id="scope">
+    <img src="../assets/img/detail.jpg" alt="Close studio paint detail, sample studio photography" width="1333" height="2000" />
+    <div class="spec-copy">
+      <h2>Know exactly what’s included.</h2>
+      <div class="chips" id="serviceChips">
+        <button type="button" class="active" data-svc="collision">Collision</button>
+        <button type="button" data-svc="dent">Dent Removal</button>
+        <button type="button" data-svc="paint">Paint &amp; Scratch</button>
+        <button type="button" data-svc="refinish">Full Refinish</button>
+        <button type="button" data-svc="custom">Exterior Custom</button>
+      </div>
+      <div class="specs" id="specGrid"></div>
+      <p id="scopeText" class="sr-only"></p>
+      <div class="nav-cta" style="margin-top:18px;">
+        <a class="btn btn-fill" href="tel:+16467096196">Call (646) 709-6196</a>
+        <a class="btn" href="https://www.instagram.com/relentlessautostudio/">DM @relentlessautostudio</a>
+        <button class="btn" type="button" data-copy="#scopeText">Copy Scope Summary</button>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    Relentless Auto Studio · Mon–Fri 8:00 AM–6:00 PM ET · Sat 9:00 AM–3:00 PM ET · Sun Closed<br />
+    Sample studio photography — your builds go here.
+  </footer>
+
+  <script src="../assets/js/shared.js"></script>
+  <script>
+    const SPECS = {
+      collision: ["OEM Paint Matching","Structural Alignment","Clearcoat Curing","Panel Gap QA","Exterior Trim Fitment","Final Bay Inspection"],
+      dent: ["Panel Mapping","Paintless Access Check","Crown & Tension Work","Adjacent Panel Review","Finish Blend Check","Final Bay Inspection"],
+      paint: ["Damage Depth Read","Surface Prep","OEM Color-Match","Clearcoat Curing","Edge Blend QA","Final Bay Inspection"],
+      refinish: ["Full Strip Plan","Primer & Seal","Booth Color Application","Clearcoat Curing","Panel Gap QA","Final Bay Inspection"],
+      custom: ["Exterior Goal Review","Trim Fitment Plan","Finish Compatibility","Color-Match Support","Panel Gap QA","Final Bay Inspection"]
+    };
+    const labels = { collision:"Collision Repair & Restoration", dent:"Dent Removal", paint:"Paint & Scratch Repair", refinish:"Full Vehicle Painting & Refinishing", custom:"Auto Exterior Customization" };
+    const grid = document.getElementById("specGrid");
+    const scopeText = document.getElementById("scopeText");
+    function render(key) {
+      grid.innerHTML = SPECS[key].map((item) => "<div><b>" + item + "</b><span>Included in the " + labels[key] + " conversation.</span></div>").join("");
+      scopeText.textContent = "Relentless Auto Studio scope\nService: " + labels[key] + "\nStudio: 211 Market St, Elmwood Park, NJ 07407\nPhone: (646) 709-6196\nInstagram: @relentlessautostudio\nNotes: No pricing quoted on this page. Call or DM for a real estimate.";
+    }
+    document.getElementById("serviceChips").addEventListener("click", (e) => {
+      const btn = e.target.closest("button");
+      if (!btn) return;
+      document.querySelectorAll("#serviceChips button").forEach((b) => b.classList.remove("active"));
+      btn.classList.add("active");
+      render(btn.dataset.svc);
+    });
+    render("collision");
+    const fill = document.getElementById("railFill");
+    const onScroll = () => {
+      const max = document.documentElement.scrollHeight - innerHeight;
+      fill.style.height = (max > 0 ? (scrollY / max) * 100 : 0) + "%";
+    };
+    addEventListener("scroll", onScroll, { passive: true });
+    onScroll();
+  </script>
+</body>
+</html>
