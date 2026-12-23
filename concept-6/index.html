@@ -41,7 +41,7 @@
     .swatches button { background:#111; color:#fff; border:1px solid rgba(0,229,160,.3); }
     .swatches button.active { border-color: var(--em); color: var(--em); }
     .bay { position:relative; }
-    .bay img { width:100%; height: 420px; object-fit:cover; }
+    .bay img { width:100%; height: auto; object-fit:cover; }
     .hot { position:absolute; border:1.5px solid var(--cy); background:rgba(34,211,238,.1); color:#fff; }
     .hot.active { background:rgba(34,211,238,.3); }
     .lab canvas { width:100%; max-width:100%; height:auto; display:block; background:#111; touch-action:none; }
@@ -64,11 +64,12 @@
       padding: 8px 8px calc(8px + env(safe-area-inset-bottom));
       background: rgba(7,8,11,.94); border-top:1px solid rgba(212,175,55,.35);
     }
-    .dock a { min-height:48px; display:flex; align-items:center; justify-content:center; text-align:center; text-decoration:none; color:#111; background:var(--gold); font-size:12px; font-weight:700; padding:4px; }
+    .dock a { min-height:48px; min-width:48px; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; text-decoration:none; color:#111; background:var(--gold); font-size:10px; font-weight:700; padding:4px 2px; line-height:1.15; }
+    .dock a span { display:block; white-space:nowrap; }
     @media (max-width: 860px) {
       .services, .mod, .coat { grid-template-columns: 1fr; }
       .dock { display:grid; }
-      .car img, .bay img { height: 280px; }
+      .car img { height: 280px; }
       .hero { min-height: calc(100svh - 132px); }
       .hero-copy { padding: 16px 16px 18px; }
       h1 { font-size: 40px; }
@@ -110,11 +111,11 @@
   </section>
 
   <section id="config">
-    <h2>Vehicle &amp; paint configurator</h2>
+    <h2>Select your vehicle</h2>
     <div class="mod">
       <div class="panel">
         <label>Vehicle
-          <select id="veh" style="width:100%;min-height:44px;margin:6px 0 10px;">
+          <select id="veh" style="width:100%;min-height:48px;margin:6px 0 10px;">
             <option>Sports Coupe</option>
             <option>Luxury Sedan</option>
             <option>Performance SUV</option>
@@ -122,7 +123,9 @@
             <option>Custom Build</option>
           </select>
         </label>
+        <p style="margin:0 0 8px; letter-spacing:.12em; text-transform:uppercase; font-size:12px; color:var(--em);">Paint</p>
         <div class="swatches" id="swatches"></div>
+        <h3 style="margin:14px 0 6px; font-family:'Barlow Condensed', sans-serif; text-transform:uppercase;">Build Summary</h3>
         <p id="buildLine">Sports Coupe · Obsidian Black</p>
       </div>
       <div class="car"><img id="cfgImg" src="../assets/img/studio-shade.jpg" alt="Configurator studio car, sample studio photography" width="2000" height="1333" /></div>
@@ -132,11 +135,11 @@
   <section id="panels">
     <h2>Panel explorer</h2>
     <div class="bay" id="bay">
-      <img src="../assets/img/bmw-m4.jpg" alt="Panel explorer studio car, sample studio photography" width="2000" height="1267" />
-      <button class="hot" style="left:6%;top:62%;width:24%;height:18%;" data-p="Front Bumper">Front Bumper</button>
-      <button class="hot" style="left:24%;top:42%;width:30%;height:20%;" data-p="Hood">Hood</button>
-      <button class="hot" style="left:54%;top:40%;width:20%;height:24%;" data-p="Door Panel">Door Panel</button>
-      <button class="hot" style="left:74%;top:46%;width:16%;height:22%;" data-p="Quarter Panel">Quarter Panel</button>
+      <img src="../assets/img/hero-porsche.jpg" alt="Panel explorer studio car, sample studio photography" width="2000" height="1125" />
+      <button class="hot" style="left:2%;top:64%;width:18%;height:18%;" data-p="Front Bumper">Front Bumper</button>
+      <button class="hot" style="left:14%;top:48%;width:24%;height:14%;" data-p="Hood">Hood</button>
+      <button class="hot" style="left:58%;top:42%;width:16%;height:24%;" data-p="Door Panel">Door Panel</button>
+      <button class="hot" style="left:76%;top:48%;width:16%;height:22%;" data-p="Quarter Panel">Quarter Panel</button>
     </div>
     <p id="panelCopy">Tap a cyan panel to read the repair zone.</p>
     <h2 style="margin-top:28px;">A different color from every angle.</h2>
@@ -210,7 +213,7 @@
   </section>
 
   <div class="dock">
-    <a href="tel:+16467096196">Call</a>
+    <a href="tel:+16467096196"><span>Call</span><span>(646) 709-6196</span></a>
     <a href="sms:+16467096196">Text Photos</a>
     <a href="https://www.google.com/maps/search/?api=1&amp;query=211+Market+St+Elmwood+Park+NJ+07407">Directions</a>
     <a href="#estimate">Photo Estimate</a>
