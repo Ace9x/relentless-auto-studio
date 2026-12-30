@@ -40,22 +40,19 @@
 
 .ras-ba__tag {
   position: absolute; top: 14px; z-index: 3;
-  padding: 7px 11px 6px;
-  border-radius: 6px;
-  font-family: var(--ba-display);
-  font-size: 15px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; line-height: 1;
+  padding: 8px 12px;
+  border-radius: 0;
+  font-family: var(--ba-body);
+  font-size: 16px; font-weight: 600; letter-spacing: 0; text-transform: none; line-height: 1.2;
   color: #fff;
-  background: rgba(8, 9, 11, 0.78);
+  background: rgba(7, 8, 11, 0.82);
   border: 1px solid rgba(255, 255, 255, 0.18);
-  backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
   pointer-events: none;
   transition: opacity 120ms linear;
   white-space: nowrap;
 }
 .ras-ba__tag--before { left: 14px; }
 .ras-ba__tag--after { right: 14px; }
-.ras-ba__tag--after::before { content: ""; display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: #D4AF37; margin-right: 7px; vertical-align: 1px; box-shadow: 0 0 8px rgba(212,175,55,.8); }
-.ras-ba__tag--before::before { content: ""; display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: var(--ba-accent); margin-right: 7px; vertical-align: 1px; }
 
 /* LED light-bar divider */
 .ras-ba__divider { position: absolute; top: 0; bottom: 0; left: 0; width: 0; z-index: 4; will-change: transform; }
@@ -90,7 +87,7 @@
 .ras-ba__handle:hover { transform: scale(1.05); }
 .ras-ba__stage.is-dragging .ras-ba__handle { transform: scale(1.08); box-shadow: 0 0 0 6px rgba(255, 255, 255, 0.14), 0 12px 28px rgba(0, 0, 0, 0.65), 0 0 30px rgba(200, 220, 255, 0.5); }
 .ras-ba__handle:focus-visible { outline: 3px solid #fff; outline-offset: 4px; }
-.ras-ba__note { margin: 0; font-size: 12.5px; color: #9d9993; letter-spacing: 0.01em; }
+.ras-ba__note { margin: 0; font-size: 16px; color: #b7b3ad; letter-spacing: 0; }
 
 /* cross-section */
 .ras-ba__coat {
@@ -197,7 +194,7 @@
 }
 @media (max-width: 640px) {
   .ras-ba__stage { aspect-ratio: 4 / 3; border-radius: 12px; }
-  .ras-ba__tag { top: 10px; font-size: 13px; padding: 6px 9px 5px; }
+  .ras-ba__tag { top: 10px; font-size: 16px; padding: 8px 12px; }
   .ras-ba__tag--before { left: 10px; }
   .ras-ba__tag--after { right: 10px; }
   .ras-ba__handle { width: 48px; height: 48px; margin: -24px 0 0 -24px; }

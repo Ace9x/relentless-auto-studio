@@ -13,7 +13,7 @@ const lab = mountBeforeAfterLab("#before-after", {
   showCrossSection: false,
   showHeader: false,
   title: "Same car. Same lights.",
-  sampleNote: "Sample studio photography — final finish matched to your vehicle's factory or custom paint code.",
+  sampleNote: "",
 });
 window.__RAS = { lab };
 
@@ -22,7 +22,7 @@ window.__RAS = { lab };
   const hero = document.querySelector(".hero");
   if (!hero) return;
   let tx = 0, ty = 0, cx = 0, cy = 0, raf = 0, last = performance.now(), ramp = 0;
-  const enable = () => !reduce.matches && finePointer.matches;
+  const enable = () => !reduce.matches && finePointer.matches && window.innerWidth > 767;
   function frame(now) {
     const dt = Math.min(0.05, (now - last) / 1000); last = now;
     const k = 1 - Math.exp(-10 * dt);
@@ -47,7 +47,7 @@ window.__RAS = { lab };
       }, { passive: true });
       hero.addEventListener("pointerleave", () => { tx = 0; ty = 0; kick(); }, { passive: true });
     }
-    if (!reduce.matches) addEventListener("scroll", kick, { passive: true });
+    if (!reduce.matches && window.innerWidth > 767) addEventListener("scroll", kick, { passive: true });
     kick();
   }, 800);
 })();
@@ -73,10 +73,10 @@ window.__RAS = { lab };
 /* Mobile dock: hidden over the hero CTAs, the estimate, and the footer. */
 (() => {
   const dock = document.getElementById("dock");
-  const heroCta = document.querySelector(".hero__cta");
+  const hero = document.querySelector(".hero");
   const estimate = document.querySelector("#photo-estimate");
   const footer = document.querySelector("footer");
-  if (!dock || !heroCta) return;
+  if (!dock || !hero) return;
   const mobile = matchMedia("(max-width: 860px)");
   let heroVisible = true, endVisible = false, kbOpen = false;
   function apply() {
@@ -87,13 +87,13 @@ window.__RAS = { lab };
   }
   const io = new IntersectionObserver((entries) => {
     for (const en of entries) {
-      if (en.target === heroCta) heroVisible = en.isIntersecting;
+      if (en.target === hero) heroVisible = en.isIntersecting;
       else en.target.dataset.inview = en.isIntersecting ? "1" : "0";
     }
     endVisible = [estimate, footer].some((el) => el && el.dataset.inview === "1");
     apply();
   }, { threshold: 0.05 });
-  io.observe(heroCta);
+  io.observe(hero);
   if (estimate) io.observe(estimate);
   if (footer) io.observe(footer);
   if (window.visualViewport) {
@@ -233,6 +233,6 @@ form.addEventListener("submit", (e) => {
   }
   form.hidden = true;
   confirm.classList.add("is-on");
-  confirmCopy.textContent = `${form.name.value.trim()} · ${form.phone.value.trim()} · ${form.vehicle.value.trim()} · ${serviceInput.value} · ${files.length} photo${files.length === 1 ? "" : "s"}. Preview only — not submitted.`;
+  confirmCopy.textContent = `${form.name.value.trim()}, ${form.phone.value.trim()}, ${form.vehicle.value.trim()}, ${serviceInput.value}, ${files.length} photo${files.length === 1 ? "" : "s"}. Preview only. Nothing was submitted.`;
   confirm.focus();
 });
