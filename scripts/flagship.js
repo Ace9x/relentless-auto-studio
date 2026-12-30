@@ -13,7 +13,7 @@ const lab = mountBeforeAfterLab("#before-after", {
   showCrossSection: false,
   showHeader: false,
   title: "Same car. Same lights.",
-  sampleNote: "",
+  sampleNote: "Sample photos, not a client job.",
 });
 window.__RAS = { lab };
 
@@ -73,10 +73,10 @@ window.__RAS = { lab };
 /* Mobile dock: hidden over the hero CTAs, the estimate, and the footer. */
 (() => {
   const dock = document.getElementById("dock");
-  const hero = document.querySelector(".hero");
+  const heroCta = document.querySelector(".hero__cta");
   const estimate = document.querySelector("#photo-estimate");
   const footer = document.querySelector("footer");
-  if (!dock || !hero) return;
+  if (!dock || !heroCta) return;
   const mobile = matchMedia("(max-width: 860px)");
   let heroVisible = true, endVisible = false, kbOpen = false;
   function apply() {
@@ -87,13 +87,13 @@ window.__RAS = { lab };
   }
   const io = new IntersectionObserver((entries) => {
     for (const en of entries) {
-      if (en.target === hero) heroVisible = en.isIntersecting;
+      if (en.target === heroCta) heroVisible = en.isIntersecting;
       else en.target.dataset.inview = en.isIntersecting ? "1" : "0";
     }
     endVisible = [estimate, footer].some((el) => el && el.dataset.inview === "1");
     apply();
   }, { threshold: 0.05 });
-  io.observe(hero);
+  io.observe(heroCta);
   if (estimate) io.observe(estimate);
   if (footer) io.observe(footer);
   if (window.visualViewport) {
@@ -169,18 +169,57 @@ function renderThumbs() {
     fig.querySelector("button").addEventListener("click", () => {
       files.splice(i, 1);
       renderThumbs();
+      syncSmsLinks();
     });
     thumbs.appendChild(fig);
   });
 }
+const PHOTO_LIMIT = 6;
+const PHOTO_MAX_BYTES = 10 * 1024 * 1024;
+
 function addFiles(list) {
-  for (const file of list) {
-    if (!file.type.startsWith("image/")) continue;
-    if (files.length >= 6) break;
+  const incoming = [...list];
+  let rejectedType = 0;
+  let rejectedSize = 0;
+  let rejectedLimit = 0;
+  for (const file of incoming) {
+    if (!file.type.startsWith("image/")) {
+      rejectedType += 1;
+      continue;
+    }
+    if (file.size > PHOTO_MAX_BYTES) {
+      rejectedSize += 1;
+      continue;
+    }
+    if (files.length >= PHOTO_LIMIT) {
+      rejectedLimit += 1;
+      continue;
+    }
     files.push(file);
   }
   renderThumbs();
-  setError("photos", "");
+  syncSmsLinks();
+  const notes = [];
+  if (rejectedType) notes.push(rejectedType === 1 ? "That file is not a photo. Attach an image." : `${rejectedType} files were not photos. Attach images only.`);
+  if (rejectedSize) notes.push(rejectedSize === 1 ? "That photo is over the 10 MB limit." : `${rejectedSize} photos are over the 10 MB limit.`);
+  if (rejectedLimit) notes.push(`You can attach up to ${PHOTO_LIMIT} photos. Extra photos were not added.`);
+  setError("photos", notes.join(" "));
+}
+
+function smsHref() {
+  const vehicle = form.vehicle.value.trim();
+  const service = serviceInput.value.trim();
+  const parts = [];
+  if (vehicle) parts.push(`Vehicle: ${vehicle}`);
+  if (service) parts.push(`Service: ${service}`);
+  if (files.length) parts.push(`${files.length} damage photo${files.length === 1 ? "" : "s"} to follow`);
+  const body = parts.length ? `Photo estimate. ${parts.join(". ")}.` : "Photo estimate. I will send damage photos.";
+  return `sms:+16467096196?&body=${encodeURIComponent(body)}`;
+}
+
+function syncSmsLinks() {
+  const href = smsHref();
+  document.querySelectorAll('a[href^="sms:+16467096196"]').forEach((a) => { a.href = href; });
 }
 dropzone.addEventListener("click", () => fileInput.click());
 dropzone.addEventListener("keydown", (e) => {
@@ -234,5 +273,10 @@ form.addEventListener("submit", (e) => {
   form.hidden = true;
   confirm.classList.add("is-on");
   confirmCopy.textContent = `${form.name.value.trim()}, ${form.phone.value.trim()}, ${form.vehicle.value.trim()}, ${serviceInput.value}, ${files.length} photo${files.length === 1 ? "" : "s"}. Preview only. Nothing was submitted.`;
+  syncSmsLinks();
   confirm.focus();
 });
+
+form.vehicle.addEventListener("input", syncSmsLinks);
+form.querySelectorAll("[data-scope]").forEach((btn) => btn.addEventListener("click", syncSmsLinks));
+syncSmsLinks();
